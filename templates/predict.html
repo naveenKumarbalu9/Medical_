@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <h1>🩺🤖 AI MEDICAL PRESCRIPTION IMAGE ANALYSIS 💊📄</h1>
+    <h2>Welcome, {{ username }}!</h2>
+    <p>Upload a prescription image to extract information</p>
+    
+    <form method="POST" enctype="multipart/form-data" class="upload-form">
+        <div class="form-group">
+            <label for="file">Upload Prescription Image</label>
+            <input type="file" name="file" id="file" accept=".png,.jpg,.jpeg" required>
+        </div>
+        <div class="form-group">
+            <button type="submit" class="btn">Process Prescription</button>
+        </div>
+    </form>
+    
+    <div class="info">
+        <p>Supported formats: PNG, JPG, JPEG</p>
+    </div>
+    
+    <div class="logout-link">
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+</div>
+{% endblock %}
